@@ -1,0 +1,9 @@
+dash
+plotly
+dash-bootstrap-components
+pandas
+python-dotenv
+requests
+playwright
+openpyxl
+numpy

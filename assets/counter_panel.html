@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: 'Noto Sans', Inter, Arial, sans-serif; background: transparent; }
+</style>
+</head>
+<body>
+<div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4.5rem 2.25rem; text-align:center; min-height:1080px;">
+  <p id="panel-heading" style="font-size:72px; font-weight:bold; color:#4C243B; margin:0 0 1.5rem; font-family:'Noto Sans', Inter, Arial, sans-serif; line-height:1.1; letter-spacing:-0.02em;">Projected 2026 AI capital expenditure</p>
+  <p style="font-size:36px; color:#888; margin:0 0 4.5rem;">Amazon · Microsoft · Alphabet · Meta</p>
+  <div style="display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; justify-content:center;">
+    <span style="font-size:81px; font-weight:bold; color:#E24B4A;">$</span>
+    <span id="counter" style="font-size:162px; font-weight:bold; color:#E24B4A; font-variant-numeric:tabular-nums; letter-spacing:-5px;">0</span>
+    <span style="font-size:81px; font-weight:bold; color:#E24B4A;">billion</span>
+  </div>
+  <div style="width:100%; max-width:945px; height:11px; background:#eee; border-radius:7px; margin:4.5rem 0 3rem; overflow:hidden;">
+    <div id="bar" style="height:100%; width:0%; background:#E24B4A; border-radius:7px;"></div>
+  </div>
+  <p id="context" style="font-size:29px; color:#888; margin:0; min-height:41px; opacity:0; transition:opacity 0.5s;"></p>
+  <button onclick="startCount()" style="margin-top:4.5rem; font-size:29px; padding:14px 36px; cursor:pointer; opacity:0; transition:opacity 0.4s;" id="replay-btn">↺ replay</button>
+</div>
+<script>
+const TARGET=725, DURATION=2800;
+const el=document.getElementById('counter');
+const bar=document.getElementById('bar');
+const ctx=document.getElementById('context');
+const btn=document.getElementById('replay-btn');
+const heading=document.getElementById('panel-heading');
+const hints=[
+  {at:200,text:'> South Africa\'s entire GDP ($427B)'},
+  {at:500,text:'> combined GDP of 30 African nations'},
+  {at:724,text:'≈ nearly double Africa\'s largest economy'}
+];
+let done=[], triggered=false;
+
+function easeOut(t){return 1-Math.pow(1-t,3);}
+
+function startCount(){
+  triggered=true;
+  el.textContent='0'; bar.style.width='0%';
+  ctx.style.opacity='0'; ctx.textContent='';
+  btn.style.opacity='0'; done=[];
+  const s=performance.now();
+  function tick(now){
+    const p=Math.min((now-s)/DURATION,1);
+    const e=easeOut(p);
+    const v=Math.round(e*TARGET);
+    el.textContent=v; bar.style.width=(e*100)+'%';
+    hints.forEach((h,i)=>{if(!done[i]&&v>=h.at){done[i]=true;ctx.textContent=h.text;ctx.style.opacity='1';}});
+    if(p<1){requestAnimationFrame(tick);}
+    else{el.textContent=TARGET;bar.style.width='100%';btn.style.opacity='1';}
+  }
+  requestAnimationFrame(tick);
+}
+
+// Trigger when the heading scrolls above the parent viewport (same-origin iframe)
+(function(){
+  try {
+    var parentWin = window.parent;
+    if (parentWin === window) return;
+    var parentDoc = parentWin.document;
+
+    // Find this iframe inside the parent document
+    var myIframe = null;
+    parentDoc.querySelectorAll('iframe').forEach(function(f){
+      try { if (f.contentWindow === window) myIframe = f; } catch(e){}
+    });
+    if (!myIframe) return;
+
+    function check(){
+      if (triggered) { parentWin.removeEventListener('scroll', check); return; }
+      var iframeTop = myIframe.getBoundingClientRect().top;
+      var headingTop = heading.getBoundingClientRect().top;
+      // Fire as soon as the heading's top edge enters the parent viewport from below
+      if (iframeTop + headingTop < parentWin.innerHeight) {
+        startCount();
+        parentWin.removeEventListener('scroll', check);
+      }
+    }
+
+    parentWin.addEventListener('scroll', check, {passive:true});
+    check(); // fire immediately if page loads already scrolled to panel
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

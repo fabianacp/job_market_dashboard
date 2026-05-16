@@ -1,0 +1,78 @@
+/* Remove Plotly chart borders */
+.js-plotly-plot .plotly {
+    border: none !important;
+}
+
+/* Clean dropdown styling */
+.Select-control {
+    border-color: #CCCCCC !important;
+    border-radius: 4px !important;
+}
+
+.Select-control:hover {
+    border-color: #4C243B !important;
+}
+
+.Select-control.is-focused {
+    border-color: #4C243B !important;
+    box-shadow: none !important;
+}
+
+/* Slider active track */
+.rc-slider-track {
+    background-color: #4C243B !important;
+}
+
+.rc-slider-handle {
+    border-color: #4C243B !important;
+    background-color: #4C243B !important;
+}
+
+.rc-slider-handle:hover {
+    border-color: #4C243B !important;
+}
+
+.rc-slider-handle:focus {
+    border-color: #4C243B !important;
+    box-shadow: 0 0 0 3px rgba(76, 36, 59, 0.15) !important;
+}
+
+/* Panel spacing */
+.panel-container {
+    padding: 60px 80px;
+    background-color: #FFFFFF;
+}
+
+/* Methodology notes */
+.methodology-note {
+    font-size: 11px;
+    color: #AAAAAA;
+    text-align: center;
+    padding: 16px 0 0 0;
+    font-family: "Noto Sans", Inter, Arial, sans-serif;
+}
+
+/* Panel dividers */
+hr {
+    border: none;
+    border-top: 1px solid #F0F0F0;
+    margin: 0;
+}
+
+/* Prevent Dash default padding overrides */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFFFFF;
+}
+
+/* Button group styling */
+.btn-group .btn {
+    font-family: "Noto Sans", Inter, Arial, sans-serif;
+    font-size: 13px;
+    border-radius: 0;
+    transition: all 0.2s ease;
+}
+
+
+/* Panel 8 iframe scroll trigger */

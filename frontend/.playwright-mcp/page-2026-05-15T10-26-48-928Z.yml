@@ -1,0 +1,93 @@
+- generic [active] [ref=e1]:
+  - 'img "Bar chart comparing US investment: Private Sector AI $109B, Defense AI $13.4B, Civilian AI Research $3.3B, Federal Childcare $21B" [ref=e4]':
+    - banner [ref=e5]:
+      - heading "A Nation's Priorities — By The Numbers" [level=1] [ref=e6]
+      - paragraph [ref=e7]: How the United States allocates capital across artificial intelligence and human welfare
+    - generic [ref=e11]:
+      - img:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: $20B
+              - generic:
+                - generic: $40B
+              - generic:
+                - generic: $60B
+              - generic:
+                - generic: $80B
+              - generic:
+                - generic: $100B
+              - generic:
+                - generic: $120B
+      - img:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: $0.0B
+          - generic:
+            - generic:
+              - generic:
+                - generic: $0.0B
+          - generic:
+            - generic:
+              - generic:
+                - generic: $0.0B
+          - generic:
+            - generic:
+              - generic:
+                - generic: $0.0B
+          - generic:
+            - generic:
+              - generic:
+                - generic: Amazon · Microsoft · Meta · Google
+          - generic:
+            - generic:
+              - generic:
+                - generic: one year of investment · 2024
+          - generic:
+            - generic:
+              - generic:
+                - generic: autonomous weapons systems & surveillance
+          - generic:
+            - generic:
+              - generic:
+                - generic: FY2026 DoD request
+          - generic:
+            - generic:
+              - generic:
+                - generic: research & innovation across federal agencies
+          - generic:
+            - generic:
+              - generic:
+                - generic: FY2025
+          - generic:
+            - generic:
+              - generic:
+                - generic: serving 16 million children nationwide
+          - generic:
+            - generic:
+              - generic:
+                - generic: FY2026
+          - generic:
+            - generic:
+              - generic:
+                - generic: Private Sector
+          - generic:
+            - generic:
+              - generic:
+                - generic: Government
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI Spending
+          - generic:
+            - generic:
+              - generic:
+                - generic: Federal Childcare
+      - img
+    - contentinfo [ref=e25]:
+      - paragraph [ref=e26]: These are not accounting figures. They are a statement of values.
+      - paragraph [ref=e27]: "Sources: Stanford AI Index 2024 · FY2026 DoD Budget Request · NITRD FY2025 AI Supplement · Congressional Appropriations FY2026"
+  - img [ref=e28]
